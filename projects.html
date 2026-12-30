@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aria Pusceddu - Portfolio</title>
+    <link rel="icon" type="image/ico" href="/src/images/favicon.ico" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!--<link href="main.css" rel="stylesheet" />-->
+    <style type="text/tailwindcss">
+        /*margin-inline: auto     makes it centered*/
+
+      @font-face {
+        font-family: "Jost";
+        src: local("/src/fonts/Jost-VariableFont_wght.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "Young Serif";
+        src: local("/src/fonts/YoungSerif_Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @theme {
+        --color-neutral-light: #E4CED1; 
+        --color-neutral-dark: #2A2B2A;
+        --color-primary-dark: #5E4955;
+        --color-primary-medium: #996888;
+        --color-primary-light: #C99DA3;
+        --color-accent: #F5B841;
+
+        --font-sans: "Jost", sans-serif;
+        --font-serif: "Young Serif", serif;
+      }
+
+      /* @layer components {
+        .icon {
+          @apply bg-primary-dark flex flex-col justify-center items-center w-6 h-6 rounded-sm py-0.25 border-2 border-primary-light 
+        }
+      } */
+
+
+  </style>
+</head>
+
+<body>
+    <!-- values -->
+    <!--
+  --  Outer Margins: mx-4 md:mx-8
+  --  Flex Gap: gap-1.5 md:gap-4
+  --  Header Padding Top/Bottom: py-4
+ -->
+
+    <header class="relative flex flex-row justify-end md:justify-between items-center 
+  bg-neutral-dark dark:bg-neutral-dark text-primary-light text-base font-bold 
+  px-3 md:px-8 min-h-16 max-h-28">
+
+        <!--Navigation-->
+        <div class="hidden md:flex flex-row justify-start gap-1.5 md:gap-4">
+            <a class="hover:text-primary-medium" href="./projects.html">Projects</a>
+            <a class="hover:text-primary-medium" href="./about.html">About</a>
+        </div>
+
+        <!--Logo-->
+        <a href="./index.html"
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-9 h-9 md:w-9 md:h-9 bg-contain bg-[url(./src/images/logo.png)]">
+        </a>
+
+        <!--Contacts-->
+        <div class="flex flex-row justify-start items-center gap-1.5 md:gap-4">
+            <!-- Mail -->
+            <a class="hidden md:flex flex-col justify-center items-center w-6 h-6 rounded-md py-0.5 border-2 
+          text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
+                href="mailto:aria.pusceddu@outlook.com">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-mail border-0 bg-transparent">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
+                    <path d="M3 7l9 6l9 -6" />
+                </svg>
+
+            </a>
+
+            <!-- LinkedIn -->
+            <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/aria-pusceddu-558a9818a"
+                class="hidden md:flex flex-col justify-center items-center w-6 h-6 rounded-md border-2 border-primary-light text-primary-light hover:text-primary-medium hover:border-primary-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="2 2 20 20" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin border-0 bg-transparent">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M8 11v5" />
+                    <path d="M8 8v.01" />
+                    <path d="M12 16v-5" />
+                    <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+                    <!-- <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> -->
+                </svg>
+            </a>
+
+            <!-- LinkTree -->
+            <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/aria.pusceddu" class="flex flex-col justify-center items-center w-6 h-6 rounded-md py-0.5 border-2 
+          text-accent hover:text-primary-medium border-accent hover:border-primary-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linktree border-0 bg-transparent">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M4 10h16" />
+                    <path d="M6.5 4.5l11 11" />
+                    <path d="M6.5 15.5l11 -11" />
+                    <path d="M12 10v-8" />
+                    <path d="M12 15v7" />
+                </svg>
+            </a>
+        </div>
+    </header>
+    <main class="flex flex-col justify-start min-h-screen bg-linear-to-b from-neutral-light to-primary-light from-50%">
+        <!-- Background transparent layer -->
+        <div class="absolute h-screen w-full bg-primary-light/50 -z-10"></div>
+    </main>
+</body>
+
+</html>
