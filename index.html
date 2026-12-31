@@ -9,9 +9,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <!--<link href="main.css" rel="stylesheet" />-->
   <style type="text/tailwindcss">
-    /*margin-inline: auto makes it centered*/
 
-      @font-face {
+    @font-face {
         font-family: "Jost";
         src: local("/src/fonts/Jost-VariableFont_wght.ttf") format("truetype");
         font-weight: 100 900;
@@ -37,14 +36,41 @@
         --font-serif: "Young Serif", serif;
 
         --breakpoint-mdlg: 56rem;
+        --breakpoint-3xl: 120rem;
+        --breakpoint-4xl: 240rem;
+
+        --animate-slide-right: slide-right 20s linear infinite;
+
+        @keyframes slide-right {
+          0% {
+            transfrom: translateX(0px);
+          }
+          100% {
+            transform: translateX(-100%);
+          }
+        }
+
       }
 
-      /* @layer components {
-        .icon {
-          @apply bg-primary-dark flex flex-col justify-center items-center w-6 h-6 rounded-sm py-0.25 border-2 border-primary-light 
+       @layer components {
+        .header {
+          @apply relative flex flex-row justify-end md:justify-between items-center text-primary-light text-base font-bold px-3 md:px-8 h-16 md:h-24 w-full
         }
-      } */
+        
+        .card {
+          @apply grow-0 w-60 md:w-md p-4 md:p-8 gap-4 md:gap-8 bg-primary-dark rounded-3xl flex flex-col items-start justify-start text-sm md:text-xl overflow-hidden
+        }
 
+        .tag {
+          @apply grow-0 px-2 md:px-4 text-sm md:text-xl text-neutral-dark bg-primary-light hover:bg-neutral-light rounded-xl flex items-center justify-center flex-nowrap whitespace-nowrap
+        }
+
+        .nav-icon {
+          @apply flex-col justify-center items-center w-6 h-6 md:w-8 md:h-8 rounded-md border-2 py-0.5 md:py-1
+        }
+      } 
+
+      @utility pause-animation { animation-play-state: paused; }
 
   </style>
 </head>
@@ -52,9 +78,7 @@
 <body>
   <header class="flex flex-col justify-start items-center w-full bg-neutral-dark dark:bg-neutral-dark">
 
-    <div class="relative flex flex-row justify-end md:justify-between items-center 
-   text-primary-light text-base font-bold 
-  px-3 md:px-8 h-16 md:h-28 w-full">
+    <div class="header">
 
       <!-- Desktop Navigation -->
       <div class="hidden md:flex flex-row justify-start gap-1.5 md:gap-4">
@@ -64,14 +88,13 @@
 
       <!-- Logo -->
       <a href="./index.html"
-        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-9 h-9 md:w-9 md:h-9 bg-contain bg-[url(./src/images/logo.png)]">
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-9 h-9 md:w-14 md:h-14 bg-contain bg-[url(./src/images/logo.png)]">
       </a>
 
       <!-- Contacts -->
       <div class="flex flex-row justify-start items-center gap-1.5 md:gap-4 h-16">
         <!-- Mail -->
-        <a class="hidden md:flex flex-col justify-center items-center w-6 h-6 rounded-md py-0.5 border-2 
-          text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
+        <a class="nav-icon hidden md:flex text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
           href="mailto:aria.pusceddu@outlook.com">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
@@ -85,8 +108,8 @@
 
         <!-- LinkedIn -->
         <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/aria-pusceddu-558a9818a"
-          class="hidden md:flex flex-col justify-center items-center w-6 h-6 rounded-md border-2 border-primary-light text-primary-light hover:text-primary-medium hover:border-primary-medium">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="2 2 20 20" fill="none"
+          class="nav-icon hidden md:flex rounded-md border-2 border-primary-light text-primary-light hover:text-primary-medium hover:border-primary-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="5 5 14 14" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
             class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin border-0 bg-transparent">
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -99,8 +122,8 @@
         </a>
 
         <!-- LinkTree -->
-        <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/aria.pusceddu" class="flex flex-col justify-center items-center w-6 h-6 rounded-md py-0.5 border-2 
-          text-accent hover:text-primary-medium border-accent hover:border-primary-medium">
+        <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/aria.pusceddu"
+          class="nav-icon flex text-accent hover:text-primary-medium border-accent hover:border-primary-medium">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
             class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linktree border-0 bg-transparent">
@@ -130,34 +153,182 @@
     </div>
   </header>
 
+  <!-- Background transparent layer -->
   <div class="absolute w-full h-full bg-primary-light/50 -z-10"></div>
+
   <main
     class="flex flex-col justify-start gap-8 py-8 items-center min-h-screen bg-linear-to-b from-neutral-light to-primary-light from-50%">
-    <!-- Background transparent layer -->
 
     <!-- Name & Title-->
-    <section class="flex flex-col items-center justify-center w-1/2">
+    <section class="flex flex-col items-center justify-center w-2/3">
       <h1 class="text-2xl md:text-5xl text-primary-dark font-serif">Aria Pusceddu</h1>
       <p class="text-lg md:text-2xl font-bold text-primary-medium">Game & UI/UX Designer</p>
     </section>
 
     <!-- Projects Carousel -->
-    <section class="flex flex-col items-center justify-center w-1/2">
+    <section class="flex flex-col items-center justify-start w-full 4xl:w-2/5 gap-y-8">
       <p class="text-lg md:text-3xl font-bold text-primary-dark">PROJECTS</p>
+
+      <div class="flex flex-row overflow-hidden w-full group">
+        <div class="flex flex-row gap-8 pr-8 h-fit animate-slide-right group-hover:pause-animation">
+          <!-- Ora et Somnia -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">Ora et Somnia</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/OES.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"Wake up, it's time to dream"</p>
+              <p>An oniric exercise in wordlbuilding through UI.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">Unity</a>
+              <a class="tag" href=" ./projects.html">Photoshop</a>
+              <a class="tag" href=" ./projects.html">Figma</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+          <!-- Rosemary & The Fey -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">
+              Rosemary & The Fey</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/R&TF.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"Remember your name"</p>
+              <p>An immersive experience guided by lights and sounds.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">SFX</a>
+              <a class="tag" href=" ./projects.html">Unity</a>
+              <a class="tag" href=" ./projects.html">Photoshop</a>
+              <a class="tag" href=" ./projects.html">Procreate</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+          <!-- Blood & Chains -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">Blood & Chains</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/B&C.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"All this blood..."</p>
+              <p>A 3D platformer filled with adrenaline between stealth and rampage.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">Game Design</a>
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">Unity</a>
+              <a class="tag" href=" ./projects.html">Procreate</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+          <!-- Coding Maps -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">Coding Maps</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/CM.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"All aboard the spaceship!"</p>
+              <p>An educational experience for children and teens about computational thinking.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">Game Design</a>
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">Education</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+        </div>
+        <!-- Copy for Animation -->
+        <div class="flex flex-row gap-8 pr-8 animate-slide-right group-hover:pause-animation" aria-hidden="true">
+          <!-- Ora et Somnia -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">Ora et Somnia</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/OES.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"Wake up, it's time to dream"</p>
+              <p>An oniric exercise in wordlbuilding through UI.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">Unity</a>
+              <a class="tag" href=" ./projects.html">Photoshop</a>
+              <a class="tag" href=" ./projects.html">Figma</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+          <!-- Rosemary & The Fey -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">
+              Rosemary & The Fey</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/R&TF.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"Remember your name"</p>
+              <p>An immersive experience guided by lights and sounds.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">SFX</a>
+              <a class="tag" href=" ./projects.html">Unity</a>
+              <a class="tag" href=" ./projects.html">Photoshop</a>
+              <a class="tag" href=" ./projects.html">Procreate</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+          <!-- Blood & Chains -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">Blood & Chains</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/B&C.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"All this blood..."</p>
+              <p>A 3D platformer filled with adrenaline between stealth and rampage.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">Game Design</a>
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">Unity</a>
+              <a class="tag" href=" ./projects.html">Procreate</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+          <!-- Coding Maps -->
+          <div class="card">
+            <p class="self-center font-serif text-primary-light text-base md:text-2xl">Coding Maps</p>
+            <div class="w-full aspect-square bg-cover bg-center rounded-3xl bg-[url(./src/images/thumbnails/CM.png)]">
+            </div>
+            <div class="grow-1 text-neutral-light">
+              <p>"All aboard the spaceship!"</p>
+              <p>An educational experience for children and teens about computational thinking.</p>
+            </div>
+            <div class="flex flex-row flex-wrap gap-2 md:gap-4 items-end">
+              <a class="tag" href=" ./projects.html">Game Design</a>
+              <a class="tag" href=" ./projects.html">UI/UX</a>
+              <a class="tag" href=" ./projects.html">Education</a>
+            </div>
+            <a class="text-accent hover:text-neutral-light font-bold" href=" ./projects.html">See more...</a>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- About Preview -->
-    <section class="flex flex-col items-center justify-center w-2/3 gap-x-8">
+    <section class="flex flex-col items-center justify-center w-2/3 gap-y-8">
       <p class="text-lg md:text-3xl font-bold text-primary-dark">ABOUT</p>
-      <div class="flex flex-col lg:flex-row items-center lg:justify-center pt-8 w-full gap-8 lg:h-64">
+      <div class="flex flex-col lg:flex-row items-center lg:justify-center w-full gap-8 lg:h-64">
         <!--Profile Picture -->
         <div
-          class="w-32 md:w-48 lg:w-auto lg:h-full aspect-square rounded-xl bg-primary-dark flex items-center justify-center">
-          <div class="w-full aspect-square m-2 rounded-sm bg-contain bg-[url(./src/images/profile.jpg)]">
+          class="w-32 md:w-48 lg:w-auto lg:h-full aspect-square rounded-3xl bg-primary-dark flex items-center justify-center">
+          <div class="w-full aspect-square m-2 rounded-2xl bg-contain bg-[url(./src/images/profile.jpg)]">
           </div>
         </div>
         <!-- About -->
-        <div class="lg:h-full flex flex-col justify-start gap-4 text-base lg:text-lg 2xl:text-2xl">
+        <div class="lg:h-full flex flex-col justify-start gap-4 text-sm lg:text-lg 2xl:text-2xl">
           <div class="overflow-hidden">
             <p>Welcome to my portfolio!</p>
             <p>I am Aria and I am an Italian Game and UI/UX Designer based in Brussels.</p>
@@ -172,11 +343,10 @@
 
   <!-- Footer for Mobile -->
   <footer
-    class="md:hidden flex flex-row justify-end md:justify-end items-center bg-neutral-dark dark:bg-neutral-dark text-primary-light text-base font-bold px-3 md:px-8 min-h-16 max-h-28">
+    class="md:hidden flex flex-row justify-end md:justify-end items-center bg-neutral-dark dark:bg-neutral-dark text-primary-light text-base font-bold px-3 md:px-8 h-16">
     <div class="flex flex-row justify-start items-center gap-1.5 md:gap-4">
       <!-- Mail -->
-      <a class="flex flex-col justify-center items-center w-6 h-6 rounded-md py-0.5 border-2 
-          text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
+      <a class="nav-icon flex text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
         href="mailto:aria.pusceddu@outlook.com">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
@@ -190,8 +360,8 @@
 
       <!-- LinkedIn -->
       <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/aria-pusceddu-558a9818a"
-        class="flex flex-col justify-center items-center w-6 h-6 rounded-md border-2 border-primary-light text-primary-light hover:text-primary-medium hover:border-primary-medium">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="2 2 20 20" fill="none"
+        class="nav-icon flex rounded-md border-2 border-primary-light text-primary-light hover:text-primary-medium hover:border-primary-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="5 5 14 14" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
           class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin border-0 bg-transparent">
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -204,8 +374,8 @@
       </a>
 
       <!-- LinkTree -->
-      <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/aria.pusceddu" class="flex flex-col justify-center items-center w-6 h-6 rounded-md py-0.5 border-2 
-          text-accent hover:text-primary-medium border-accent hover:border-primary-medium">
+      <a target="_blank" rel="noopener noreferrer" href="https://linktr.ee/aria.pusceddu"
+        class="nav-icon flex text-accent hover:text-primary-medium border-accent hover:border-primary-medium">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
           class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linktree border-0 bg-transparent">
