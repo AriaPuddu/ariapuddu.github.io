@@ -188,6 +188,9 @@
   }
 }
 @layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
   .header {
     position: relative;
     display: flex;
@@ -541,6 +544,9 @@
     }
   }
   @media (width >= 48rem) {
+    .md\:pointer-events-auto {
+      pointer-events: auto;
+    }
     .md\:flex {
       display: flex;
     }
@@ -617,17 +623,24 @@
   }
 }
 @layer theme, base, components, utilities;
-@font-face {
-  font-family: "Jost";
-  src: local("./fonts/Jost-VariableFont_wght.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
+@layer utilities {
+  @font-face {
+    font-family: "Jost";
+    src: local("./fonts/Jost-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Young Serif";
+    src: local("./fonts/YoungSerif_Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
 }
-@font-face {
-  font-family: "Young Serif";
-  src: local("./fonts/YoungSerif_Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
+@layer base {
+  a {
+    pointer-events: auto;
+  }
 }
 @property --tw-translate-x {
   syntax: "*";
