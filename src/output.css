@@ -333,10 +333,6 @@
   .animate-slide-right {
     animation: var(--animate-slide-right);
   }
-  .touch-pan-x {
-    --tw-pan-x: pan-x;
-    touch-action: var(--tw-pan-x, ) var(--tw-pan-y, ) var(--tw-pinch-zoom, );
-  }
   .flex-col {
     flex-direction: column;
   }
@@ -526,7 +522,7 @@
       animation-play-state: paused;
     }
   }
-  :is(:where(.group):focus .group-focus\:pause-animation) {
+  :is(:where(.group):active .group-active\:pause-animation) {
     animation-play-state: paused;
   }
   @media (hover: hover) {
@@ -623,19 +619,17 @@
   }
 }
 @layer theme, base, components, utilities;
-@layer utilities {
-  @font-face {
-    font-family: "Jost";
-    src: local("./fonts/Jost-VariableFont_wght.ttf") format("truetype");
-    font-weight: 100 900;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: "Young Serif";
-    src: local("./fonts/YoungSerif_Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-  }
+@font-face {
+  font-family: "Jost";
+  src: url("./fonts/Jost-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Young Serif";
+  src: url("./fonts/YoungSerif_Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
 }
 @layer base {
   a {
@@ -674,18 +668,6 @@
   inherits: false;
 }
 @property --tw-skew-y {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-pan-x {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-pan-y {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-pinch-zoom {
   syntax: "*";
   inherits: false;
 }
@@ -755,9 +737,6 @@
       --tw-rotate-z: initial;
       --tw-skew-x: initial;
       --tw-skew-y: initial;
-      --tw-pan-x: initial;
-      --tw-pan-y: initial;
-      --tw-pinch-zoom: initial;
       --tw-border-style: solid;
       --tw-gradient-position: initial;
       --tw-gradient-from: #0000;
