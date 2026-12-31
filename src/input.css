@@ -1,0 +1,151 @@
+    @import "tailwindcss";
+    @layer theme, base, components, utilities;
+
+    @font-face {
+        font-family: "Jost";
+        src: local("/src/fonts/Jost-VariableFont_wght.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+    }
+
+    @font-face {
+        font-family: "Young Serif";
+        src: local("/src/fonts/YoungSerif_Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    @theme {
+        --color-neutral-light: #E4CED1;
+        --color-neutral-dark: #2A2B2A;
+        --color-primary-dark: #5E4955;
+        --color-primary-medium: #996888;
+        --color-primary-light: #C99DA3;
+        --color-accent: #F5B841;
+
+        --font-sans: "Jost", sans-serif;
+        --font-serif: "Young Serif", serif;
+
+        --font-bold: 700;
+
+        --breakpoint-mdlg: 56rem;
+        --breakpoint-3xl: 120rem;
+        --breakpoint-4xl: 240rem;
+
+        --animate-slide-right: slide-right 25s linear infinite;
+
+        @keyframes slide-right {
+            0% {
+                transfrom: translateX(0px);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    }
+
+    @utility header {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        color: var(--color-primary-light);
+        font-size: var(--text-base);
+        font-weight: var(--font-weight-bold);
+        padding-inline: calc(var(--spacing) * 3);
+        height: calc(var(--spacing) * 16);
+        width: 100%;
+
+        @media (width >=48rem) {
+            justify-content: space-between;
+            padding-inline: calc(var(--spacing) * 8);
+            height: calc(var(--spacing) * 24);
+        }
+    }
+
+    @utility card {
+        flex-grow: 0;
+        width: calc(var(--spacing) * 60);
+        padding: calc(var(--spacing) * 4);
+        gap: calc(var(--spacing) * 4);
+        background-color: var(--color-primary-dark);
+        border-radius: var(--radius-3xl);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        font-size: var(--text-sm);
+        overflow: hidden;
+
+        @media (width >=48rem) {
+            width: var(--container-md);
+            padding: calc(var(--spacing) * 8);
+            gap: calc(var(--spacing) * 8);
+            font-size: var(--text-xl);
+        }
+    }
+
+    @utility tag {
+        flex-grow: 0;
+        padding-inline: calc(var(--spacing) * 2);
+        font-size: var(--text-sm);
+        color: var(--color-neutral-dark);
+        background-color: var(--color-primary-light);
+        border-radius: var(--radius-xl);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+
+        &:hover {
+            background-color: var(--color-neutral-light);
+        }
+
+        @media (width >=48rem) {
+            padding-inline: calc(var(--spacing) * 4);
+            font-size: var(--text-xl);
+        }
+    }
+
+    @utility nav-icon {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: calc(var(--spacing) * 6);
+        height: calc(var(--spacing) * 6);
+        border-radius: var(--radius-md);
+        border-width: 2px;
+        padding-block: calc(var(--spacing) * 0.5);
+
+        @media (width >=48rem) {
+            width: calc(var(--spacing) * 8);
+            height: calc(var(--spacing) * 8);
+            padding-block: calc(var(--spacing) * 1);
+        }
+    }
+
+    /* @layer components {
+        .header {
+            @apply relative flex flex-row justify-end md:justify-between items-center text-primary-light text-base font-bold px-3 md:px-8 h-16 md:h-24 w-full
+        }
+
+        .card {
+            @apply grow-0 w-60 md:w-md p-4 md:p-8 gap-4 md:gap-8 bg-primary-dark rounded-3xl flex flex-col items-start justify-start text-sm md:text-xl overflow-hidden
+        }
+
+        .tag {
+            @apply grow-0 px-2 md:px-4 text-sm md:text-xl text-neutral-dark bg-primary-light hover:bg-neutral-light rounded-xl flex items-center justify-center flex-nowrap whitespace-nowrap
+        }
+
+        .nav-icon {
+            @apply flex-col justify-center items-center w-6 h-6 md:w-8 md:h-8 rounded-md border-2 py-0.5 md:py-1
+        }
+    } */
+
+    @utility pause-animation {
+        animation-play-state: paused;
+    }
