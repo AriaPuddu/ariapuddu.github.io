@@ -82,7 +82,7 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-        font-size: var(--text-sm);
+        font-size: var(--text-base);
         overflow: hidden;
 
         @media (width >=48rem) {
