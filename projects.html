@@ -7,9 +7,55 @@
   <title>Aria Pusceddu - Projects</title>
   <link rel="icon" type="image/ico" href="./src/images/favicon.ico" />
   <link href="./src/output.css" rel="stylesheet" />
+  <script>
+    function filterByTagOnNavigation() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tag = urlParams.get('tag');
+
+      if (tag === null) {
+        return;
+      }
+
+      const checkbox = document.getElementById(tag);
+      if (checkbox) {
+        checkbox.checked = true;
+      }
+
+      filter();
+    }
+
+    function filter() {
+      const projects = document.querySelectorAll("[data-tags]");
+
+      let checkboxes = document.getElementsByName('filter');
+      let filters = [];
+
+      checkboxes.forEach(function (checkbox) {
+        if (checkbox.checked) {
+          filters.push(checkbox.value);
+        }
+      });
+
+      if (filters.length === 0) {
+        projects.forEach(function (project) {
+          project.style.display = 'revert';
+        })
+        return;
+      }
+
+      projects.forEach(function (project) {
+        project.style.display = 'revert';
+
+        if (!filters.some(tag => project.dataset.tags.includes(tag))) {
+          project.style.display = 'none';
+        }
+      })
+    }
+
+  </script>
 </head>
 
-<body>
+<body onload="filterByTagOnNavigation()">
   <header class="flex flex-col justify-start items-center w-full bg-neutral-dark dark:bg-neutral-dark">
     <div class="header">
       <!-- Desktop Navigation -->
@@ -92,6 +138,74 @@
     <section class="flex flex-col items-center justify-center w-2/3">
       <h1 class="text-2xl md:text-5xl text-primary-dark font-serif">Aria Pusceddu</h1>
       <p class="text-lg md:text-2xl font-bold text-primary-medium">Game & UI/UX Designer</p>
+    </section>
+    <!-- Projects -->
+    <section class="flex flex-col items-center justify-center w-2/3 gap-y-8">
+      <p class="text-lg md:text-3xl font-bold text-primary-dark">PROJECTS</p>
+      <!-- Tag Filters -->
+      <div id="filters" class="flex flex-row w-full items-center justify-center gap-4">
+        <div class="group">
+          <label for="game-design"
+            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="game-design">Game Design</label>
+          <input class=" hidden-checkbox" id="game-design" type="checkbox" name="filter" value="game-design"
+            onchange="filter()">
+        </div>
+        <div class="group">
+          <label for="uiux"
+            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="uiux">UI/UX</label>
+          <input class=" hidden-checkbox" id="uiux" type="checkbox" name="filter" value="uiux" onchange="filter()">
+        </div>
+        <div class="group">
+          <label for="unity"
+            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="unity">Unity</label>
+          <input class=" hidden-checkbox" id="unity" type="checkbox" name="filter" value="unity" onchange="filter()">
+        </div>
+        <div class="group">
+          <label for="sfx"
+            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="sfx">SFX</label>
+          <input class=" hidden-checkbox" id="sfx" type="checkbox" name="filter" value="sfx" onchange="filter()">
+        </div>
+        <div class="group">
+          <label for="procreate"
+            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="procreate">Procreate</label>
+          <input class=" hidden-checkbox" id="procreate" type="checkbox" name="filter" value="procreate"
+            onchange="filter()">
+        </div>
+        <div class="group">
+          <label for="photoshop"
+            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="photoshop">Photoshop</label>
+          <input class=" hidden-checkbox" id="photoshop" type="checkbox" name="filter" value="photoshop"
+            onchange="filter()">
+        </div>
+        <div class="group">
+          <label for="figma"
+            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="figma">Figma</label>
+          <input class=" hidden-checkbox" id="figma" type="checkbox" name="filter" value="figma" onchange="filter()">
+        </div>
+      </div>
+      <div id="projects" class="flex flex-col gap-y-4 w-full">
+        <div data-tags="uiux;unity;photoshop;figma">
+          Ora et Somnia
+        </div>
+        <div data-tags="uiux;sfx;unity;photoshop;procreate">
+          Rosemary & The Fey
+        </div>
+        <div data-tags="game-design;uiux;unity;procreate">
+          Blood & Chains
+        </div>
+        <div data-tags="game-design;uiux;education">
+          Coding Maps
+        </div>
+        <div data-tags="game-design;">
+          First Projects
+        </div>
     </section>
   </main>
 

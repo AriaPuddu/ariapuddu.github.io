@@ -206,6 +206,12 @@
       height: calc(var(--spacing) * 24);
     }
   }
+  .hidden-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
   .absolute {
     position: absolute;
   }
@@ -261,17 +267,12 @@
     flex-grow: 0;
     padding-inline: calc(var(--spacing) * 2);
     font-size: var(--text-sm);
-    color: var(--color-neutral-dark);
-    background-color: var(--color-primary-light);
     border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: nowrap;
     white-space: nowrap;
-    &:hover {
-      background-color: var(--color-neutral-light);
-    }
     @media (width >=48rem) {
       padding-inline: calc(var(--spacing) * 4);
       font-size: var(--text-xl);
@@ -375,6 +376,9 @@
   .gap-8 {
     gap: calc(var(--spacing) * 8);
   }
+  .gap-y-4 {
+    row-gap: calc(var(--spacing) * 4);
+  }
   .gap-y-8 {
     row-gap: calc(var(--spacing) * 8);
   }
@@ -419,6 +423,9 @@
   }
   .bg-primary-dark {
     background-color: var(--color-primary-dark);
+  }
+  .bg-primary-light {
+    background-color: var(--color-primary-light);
   }
   .bg-primary-light\/50 {
     background-color: color-mix(in srgb, #C99DA3 50%, transparent);
@@ -508,6 +515,9 @@
   .text-accent {
     color: var(--color-accent);
   }
+  .text-neutral-dark {
+    color: var(--color-neutral-dark);
+  }
   .text-neutral-light {
     color: var(--color-neutral-light);
   }
@@ -520,6 +530,9 @@
   .text-primary-medium {
     color: var(--color-primary-medium);
   }
+  .filter {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
   @media (hover: hover) {
     :is(:where(.group):hover .group-hover\:pause-animation) {
       animation-play-state: paused;
@@ -528,9 +541,21 @@
   :is(:where(.group):active .group-active\:pause-animation) {
     animation-play-state: paused;
   }
+  :is(:where(.group):has(:checked) .group-has-checked\:bg-primary-light) {
+    background-color: var(--color-primary-light);
+  }
+  :is(:where(.group):has(:checked) .group-has-checked\:text-neutral-dark) {
+    color: var(--color-neutral-dark);
+  }
   @media (hover: hover) {
     .hover\:border-primary-medium:hover {
       border-color: var(--color-primary-medium);
+    }
+    .hover\:bg-neutral-light:hover {
+      background-color: var(--color-neutral-light);
+    }
+    .hover\:bg-primary-medium:hover {
+      background-color: var(--color-primary-medium);
     }
     .hover\:text-neutral-light:hover {
       color: var(--color-neutral-light);
@@ -734,6 +759,59 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
 @keyframes slide-right {
   0% {
     transform: translateX(0px);
@@ -764,6 +842,19 @@
       --tw-gradient-via-position: 50%;
       --tw-gradient-to-position: 100%;
       --tw-font-weight: initial;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
     }
   }
 }

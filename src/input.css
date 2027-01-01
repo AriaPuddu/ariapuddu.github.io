@@ -91,12 +91,17 @@
         }
     }
 
+    @utility hidden-checkbox {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
     @utility tag {
         flex-grow: 0;
         padding-inline: calc(var(--spacing) * 2);
-        font-size: var(--text-sm);
-        color: var(--color-neutral-dark);
-        background-color: var(--color-primary-light);
+        font-size: var(--text-sm);  
         border-radius: var(--radius-xl);
         display: flex;
         align-items: center;
@@ -104,9 +109,6 @@
         flex-wrap: nowrap;
         white-space: nowrap;
 
-        &:hover {
-            background-color: var(--color-neutral-light);
-        }
 
         @media (width >=48rem) {
             padding-inline: calc(var(--spacing) * 4);
