@@ -143,7 +143,8 @@
     <section class="flex flex-col items-center justify-center w-2/3 gap-y-8">
       <p class="text-lg md:text-3xl font-bold text-primary-dark">PROJECTS</p>
       <!-- Tag Filters -->
-      <div id="filters" class="flex flex-row w-full items-center justify-center gap-4">
+      <div id="filters"
+        class="flex flex-row flex-wrap md:flex-no-wrap w-full items-center justify-center gap-2 md:gap-4">
         <div class="group">
           <label for="game-design"
             class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
@@ -190,6 +191,7 @@
           <input class=" hidden-checkbox" id="figma" type="checkbox" name="filter" value="figma" onchange="filter()">
         </div>
       </div>
+      <!-- Individual Projects -->
       <div id="projects" class="flex flex-col gap-y-4 w-full">
         <div data-tags="uiux;unity;photoshop;figma">
           Ora et Somnia
