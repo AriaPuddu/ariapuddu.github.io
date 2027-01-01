@@ -8,9 +8,10 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --spacing: 0.25rem;
+    --container-xs: 20rem;
+    --container-sm: 24rem;
     --container-md: 28rem;
     --text-sm: 0.875rem;
-    --text-sm--line-height: calc(1.25 / 0.875);
     --text-base: 1rem;
     --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
@@ -35,7 +36,6 @@
     --color-primary-medium: #996888;
     --color-primary-light: #C99DA3;
     --color-accent: #F5B841;
-    --font-bold: 700;
     --animate-slide-right: slide-right 25s linear infinite;
   }
 }
@@ -313,7 +313,10 @@
   .w-full {
     width: 100%;
   }
-  .grow-1 {
+  .w-xs {
+    width: var(--container-xs);
+  }
+  .grow {
     flex-grow: 1;
   }
   .-translate-x-1\/2 {
@@ -483,9 +486,6 @@
   .pr-8 {
     padding-right: calc(var(--spacing) * 8);
   }
-  .font-bold {
-    font-family: var(--font-bold);
-  }
   .font-serif {
     font-family: var(--font-serif);
   }
@@ -501,9 +501,9 @@
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
   }
-  .text-sm {
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
   }
   .text-accent {
     color: var(--color-accent);
@@ -596,11 +596,17 @@
     .lg\:w-auto {
       width: auto;
     }
+    .lg\:w-sm {
+      width: var(--container-sm);
+    }
     .lg\:flex-row {
       flex-direction: row;
     }
     .lg\:justify-center {
       justify-content: center;
+    }
+    .lg\:justify-start {
+      justify-content: flex-start;
     }
     .lg\:text-lg {
       font-size: var(--text-lg);
@@ -724,9 +730,13 @@
   inherits: false;
   initial-value: 100%;
 }
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
 @keyframes slide-right {
   0% {
-    transfrom: translateX(0px);
+    transform: translateX(0px);
   }
   100% {
     transform: translateX(-100%);
@@ -753,6 +763,7 @@
       --tw-gradient-from-position: 0%;
       --tw-gradient-via-position: 50%;
       --tw-gradient-to-position: 100%;
+      --tw-font-weight: initial;
     }
   }
 }

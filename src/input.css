@@ -32,8 +32,6 @@
         --font-sans: "Jost", sans-serif;
         --font-serif: "Young Serif", serif;
 
-        --font-bold: 700;
-
         --breakpoint-mdlg: 56rem;
         --breakpoint-3xl: 120rem;
         --breakpoint-4xl: 240rem;
@@ -42,7 +40,7 @@
 
         @keyframes slide-right {
             0% {
-                transfrom: translateX(0px);
+                transform: translateX(0px);
             }
 
             100% {
