@@ -11,7 +11,6 @@
     --container-xs: 20rem;
     --container-sm: 24rem;
     --container-md: 28rem;
-    --container-4xl: 56rem;
     --container-7xl: 80rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;
@@ -222,14 +221,8 @@
   .top-0 {
     top: 0px;
   }
-  .top-1 {
-    top: var(--spacing);
-  }
   .top-1\/2 {
     top: calc(1 / 2 * 100%);
-  }
-  .left-1 {
-    left: var(--spacing);
   }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
@@ -300,38 +293,17 @@
   .hidden {
     display: none;
   }
-  .table {
-    display: table;
-  }
   .aspect-square {
     aspect-ratio: 1 / 1;
-  }
-  .h-0 {
-    height: 0px;
   }
   .h-0\.5 {
     height: calc(var(--spacing) * 0.5);
   }
-  .h-5 {
-    height: calc(var(--spacing) * 5);
-  }
   .h-9 {
     height: calc(var(--spacing) * 9);
   }
-  .h-12 {
-    height: calc(var(--spacing) * 12);
-  }
   .h-16 {
     height: calc(var(--spacing) * 16);
-  }
-  .h-24 {
-    height: calc(var(--spacing) * 24);
-  }
-  .h-32 {
-    height: calc(var(--spacing) * 32);
-  }
-  .h-64 {
-    height: calc(var(--spacing) * 64);
   }
   .h-fit {
     height: fit-content;
@@ -342,29 +314,14 @@
   .min-h-screen {
     min-height: 100vh;
   }
-  .w-2 {
-    width: calc(var(--spacing) * 2);
-  }
   .w-2\/3 {
     width: calc(2 / 3 * 100%);
-  }
-  .w-5 {
-    width: calc(var(--spacing) * 5);
   }
   .w-9 {
     width: calc(var(--spacing) * 9);
   }
-  .w-12 {
-    width: calc(var(--spacing) * 12);
-  }
-  .w-24 {
-    width: calc(var(--spacing) * 24);
-  }
   .w-32 {
     width: calc(var(--spacing) * 32);
-  }
-  .w-64 {
-    width: calc(var(--spacing) * 64);
   }
   .w-full {
     width: 100%;
@@ -372,31 +329,14 @@
   .w-xs {
     width: var(--container-xs);
   }
-  .max-w-4xl {
-    max-width: var(--container-4xl);
-  }
   .max-w-7xl {
     max-width: var(--container-7xl);
-  }
-  .flex-grow {
-    flex-grow: 1;
   }
   .grow {
     flex-grow: 1;
   }
-  .border-collapse {
-    border-collapse: collapse;
-  }
-  .-translate-x-1 {
-    --tw-translate-x: calc(var(--spacing) * -1);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-  .-translate-y-1 {
-    --tw-translate-y: calc(var(--spacing) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .-translate-y-1\/2 {
@@ -411,9 +351,6 @@
   }
   .cursor-pointer {
     cursor: pointer;
-  }
-  .resize {
-    resize: both;
   }
   .scrollbar-none {
     scrollbar-width: none;
@@ -450,9 +387,6 @@
   }
   .justify-start {
     justify-content: flex-start;
-  }
-  .gap-1 {
-    gap: var(--spacing);
   }
   .gap-1\.5 {
     gap: calc(var(--spacing) * 1.5);
@@ -493,10 +427,6 @@
   .rounded-md {
     border-radius: var(--radius-md);
   }
-  .border {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-  }
   .border-0 {
     border-style: var(--tw-border-style);
     border-width: 0px;
@@ -511,9 +441,6 @@
   }
   .border-accent {
     border-color: var(--color-accent);
-  }
-  .border-primary-dark {
-    border-color: var(--color-primary-dark);
   }
   .border-primary-light {
     border-color: var(--color-primary-light);
@@ -558,9 +485,6 @@
   .bg-\[url\(\.\/images\/thumbnails\/CM\.png\)\] {
     background-image: url(./images/thumbnails/CM.png);
   }
-  .bg-\[url\(\.\/images\/thumbnails\/CodingMaps\.png\)\] {
-    background-image: url(./images/thumbnails/CodingMaps.png);
-  }
   .bg-\[url\(\.\/images\/thumbnails\/FirstProjects\.png\)\] {
     background-image: url(./images/thumbnails/FirstProjects.png);
   }
@@ -572,9 +496,6 @@
   }
   .bg-\[url\(\.\/images\/thumbnails\/R\&TF\.png\)\] {
     background-image: url(./images/thumbnails/R&TF.png);
-  }
-  .bg-\[url\(\.\/images\/thumbnails\/RATF\.png\)\] {
-    background-image: url(./images/thumbnails/RATF.png);
   }
   .from-neutral-light {
     --tw-gradient-from: var(--color-neutral-light);
@@ -596,9 +517,6 @@
   .bg-center {
     background-position: center;
   }
-  .fill-primary-dark {
-    fill: var(--color-primary-dark);
-  }
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
   }
@@ -610,9 +528,6 @@
   }
   .pr-8 {
     padding-right: calc(var(--spacing) * 8);
-  }
-  .text-right {
-    text-align: right;
   }
   .font-serif {
     font-family: var(--font-serif);
@@ -650,13 +565,6 @@
   }
   .text-primary-medium {
     color: var(--color-primary-medium);
-  }
-  .underline {
-    text-decoration-line: underline;
-  }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
   }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
@@ -723,12 +631,6 @@
     .md\:flex-row {
       flex-direction: row;
     }
-    .md\:flex-row-reverse {
-      flex-direction: row-reverse;
-    }
-    .md\:items-end {
-      align-items: flex-end;
-    }
     .md\:justify-end {
       justify-content: flex-end;
     }
@@ -749,9 +651,6 @@
     }
     .md\:px-8 {
       padding-inline: calc(var(--spacing) * 8);
-    }
-    .md\:text-right {
-      text-align: right;
     }
     .md\:text-2xl {
       font-size: var(--text-2xl);
@@ -811,9 +710,9 @@
       line-height: var(--tw-leading, var(--text-2xl--line-height));
     }
   }
-  @media (width >= 240rem) {
-    .\34 xl\:w-2\/5 {
-      width: calc(2 / 5 * 100%);
+  @media (width >= 120rem) {
+    .\33 xl\:w-1\/2 {
+      width: calc(1 / 2 * 100%);
     }
   }
   .dark\:bg-neutral-dark:where([data-theme=dark], [data-theme=dark] *) {
@@ -835,9 +734,6 @@
   .dark\:to-primary-dark:where([data-theme=dark], [data-theme=dark] *) {
     --tw-gradient-to: var(--color-primary-dark);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-  .dark\:fill-primary-light:where([data-theme=dark], [data-theme=dark] *) {
-    fill: var(--color-primary-light);
   }
   .dark\:text-neutral-light:where([data-theme=dark], [data-theme=dark] *) {
     color: var(--color-neutral-light);
@@ -955,11 +851,6 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -1043,7 +934,6 @@
       --tw-gradient-via-position: 50%;
       --tw-gradient-to-position: 100%;
       --tw-font-weight: initial;
-      --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
