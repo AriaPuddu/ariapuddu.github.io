@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -7,6 +7,19 @@
   <title>Aria Pusceddu - Projects</title>
   <link rel="icon" type="image/ico" href="./src/images/favicon.ico" />
   <link href="./src/output.css" rel="stylesheet" />
+  <script>
+    const htmlElement = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && prefersDark));
+    htmlElement.setAttribute("data-theme", saved === 'dark' || (!saved && prefersDark) ? "dark" : "light");
+    function toggleTheme() {
+      const htmlElement = document.documentElement;
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      htmlElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    }
+  </script>
   <script>
     function filterByTagOnNavigation() {
       const urlParams = new URLSearchParams(window.location.search);
@@ -56,7 +69,8 @@
 </head>
 
 <body onload="filterByTagOnNavigation()">
-  <header class="flex flex-col justify-start items-center w-full bg-neutral-dark dark:bg-neutral-dark">
+  <header
+    class="sticky z-50 top-0 flex flex-col justify-start items-center w-full bg-neutral-dark dark:bg-neutral-dark">
     <div class="header">
       <!-- Desktop Navigation -->
       <div class="hidden md:flex flex-row justify-start gap-1.5 md:gap-4">
@@ -64,13 +78,56 @@
         <a class="hover:text-primary-medium" href="./about.html">About</a>
       </div>
 
+      <!-- Light/Dark Mode Mobile-->
+      <div
+        class="flex md:hidden cursor-pointer nav-icon text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
+        onclick="toggleTheme()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="icon icon-tabler icons-tabler-outline icon-tabler-sun-moon">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" />
+          <path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" />
+          <path d="M3 12h1" />
+          <path d="M12 3v1" />
+          <path d="M5.6 5.6l.7 .7" />
+          <path d="M3 21l18 -18" />
+        </svg>
+      </div>
+
       <!-- Logo -->
       <a href="./index.html"
         class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-9 h-9 md:w-14 md:h-14 bg-contain bg-[url(./images/logo.png)]">
       </a>
 
-      <!-- Contacts -->
+      <!-- Contacts & Theme -->
       <div class="flex flex-row justify-start items-center gap-4 h-16">
+        <!-- Light/Dark Mode Desktop -->
+        <div
+          class="hidden md:flex cursor-pointer nav-icon text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
+          onclick="toggleTheme()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-sun-moon">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" />
+            <path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" />
+            <path d="M3 12h1" />
+            <path d="M12 3v1" />
+            <path d="M5.6 5.6l.7 .7" />
+            <path d="M3 21l18 -18" />
+          </svg>
+        </div>
+
+        <div class="hidden md:flex nav-icon border-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-point">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+          </svg>
+        </div>
+
         <!-- Mail -->
         <a class="nav-icon hidden md:flex text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
           href="mailto:aria.pusceddu@outlook.com">
@@ -130,91 +187,364 @@
   </header>
 
   <!-- Background transparent layer -->
-  <div class="absolute w-full h-full bg-primary-light/50 -z-10"></div>
+  <div class="absolute w-full h-full bg-primary-light/50 dark:bg-primary-dark/50 -z-10"></div>
 
   <main
-    class="flex flex-col justify-start gap-8 py-8 items-center min-h-screen bg-linear-to-b from-neutral-light to-primary-light from-50%">
+    class="flex flex-col justify-start gap-8 py-8 items-center min-h-screen bg-linear-to-b from-neutral-light to-primary-light from-50% dark:from-neutral-dark dark:to-primary-dark">
+
     <!-- Name & Title-->
     <section class="flex flex-col items-center justify-center w-2/3">
-      <h1 class="text-2xl md:text-5xl text-primary-dark font-serif">Aria Pusceddu</h1>
+      <h1 class="text-2xl md:text-5xl text-primary-dark dark:text-primary-light font-serif">Aria Pusceddu</h1>
       <p class="text-lg md:text-2xl font-bold text-primary-medium">Game & UI/UX Designer</p>
     </section>
+
     <!-- Projects -->
-    <section class="flex flex-col items-center justify-center w-2/3 gap-y-8">
-      <p class="text-lg md:text-3xl font-bold text-primary-dark">PROJECTS</p>
+    <section class="flex flex-col items-center justify-center w-2/3 gap-y-8 max-w-7xl">
+      <p class="text-lg md:text-3xl font-bold text-primary-dark dark:text-primary-light">PROJECTS</p>
       <!-- Tag Filters -->
       <div id="filters"
         class="flex flex-row flex-wrap md:flex-no-wrap w-full items-center justify-center gap-2 md:gap-4">
         <div class="group">
           <label for="game-design"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="game-design">Game Design</label>
           <input class=" hidden-checkbox" id="game-design" type="checkbox" name="filter" value="game-design"
             onchange="filter()">
         </div>
         <div class="group">
           <label for="uiux"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="uiux">UI/UX</label>
           <input class=" hidden-checkbox" id="uiux" type="checkbox" name="filter" value="uiux" onchange="filter()">
         </div>
         <div class="group">
           <label for="education"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="education">Education</label>
           <input class=" hidden-checkbox" id="education" type="checkbox" name="filter" value="education"
             onchange="filter()">
         </div>
-        <div class="group">
+        <div class="group ">
           <label for="unity"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="unity">Unity</label>
           <input class=" hidden-checkbox" id="unity" type="checkbox" name="filter" value="unity" onchange="filter()">
         </div>
         <div class="group">
           <label for="sfx"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="sfx">SFX</label>
           <input class=" hidden-checkbox" id="sfx" type="checkbox" name="filter" value="sfx" onchange="filter()">
         </div>
         <div class="group">
           <label for="procreate"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="procreate">Procreate</label>
           <input class=" hidden-checkbox" id="procreate" type="checkbox" name="filter" value="procreate"
             onchange="filter()">
         </div>
         <div class="group">
           <label for="photoshop"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="photoshop">Photoshop</label>
           <input class=" hidden-checkbox" id="photoshop" type="checkbox" name="filter" value="photoshop"
             onchange="filter()">
         </div>
         <div class="group">
           <label for="figma"
-            class="tag text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            class="tag cursor-pointer  text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
             name="figma">Figma</label>
           <input class=" hidden-checkbox" id="figma" type="checkbox" name="filter" value="figma" onchange="filter()">
         </div>
+        <div class="group">
+          <label for="illustrator"
+            class="tag cursor-pointer  text-neutral-light bg-primary-dark hover:bg-primary-medium group-has-checked:text-neutral-dark  group-has-checked:bg-primary-light"
+            name="illustrator">Illustrator</label>
+          <input class=" hidden-checkbox" id="illustrator" type="checkbox" name="filter" value="illustrator"
+            onchange="filter()">
+        </div>
+      </div>
+      <!-- Separator -->
+      <div class="w-full h-0.5 xl:h-1 flex flex-row justify-between items-center gap-2 md:gap-4">
+        <div class="w-full h-full stretch rounded-full  bg-primary-dark dark:bg-primary-light"></div>
+        <div class="text-primary-dark dark:text-primary-light">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-point">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+          </svg>
+        </div>
+        <div class="w-full h-full stretch rounded-full  bg-primary-dark dark:bg-primary-light"></div>
       </div>
       <!-- Individual Projects -->
-      <div id="projects" class="flex flex-col gap-y-4 w-full">
-        <div data-tags="uiux;unity;photoshop;figma">
-          Ora et Somnia
+      <div id="projects" class="flex flex-col gap-y-4 md:gap-y-8 w-full items-center justify-center">
+
+        <!-- Ora et Somnia -->
+        <div data-tags="uiux;unity;photoshop;figma" class="w-full">
+          <div class="flex flex-col md:flex-row gap-4 md:gap-8 justify-start items-start">
+            <!-- Title in Mobile -->
+            <p class="md:hidden self-center font-serif text-primary-dark dark:text-primary-light text-base md:text-2xl">
+              Ora et Somnia</p>
+            <!-- Thumbnail -->
+            <div
+              class="w-32 md:w-64 lg:w-96 self-center md:self-start aspect-square rounded-3xl bg-primary-dark dark:bg-primary-light flex items-center justify-center">
+              <div
+                class="w-full aspect-square m-2 rounded-2xl bg-cover bg-center bg-[url(./images/thumbnails/OES.png)]">
+                <a href="./projects/ora_et_somnia.html" class="w-full h-full flex items-center justify-center">
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-y-4">
+              <!-- Title in Desktop -->
+              <p class="hidden md:block font-serif text-primary-dark dark:text-primary-light text-base md:text-3xl">
+                Ora et Somnia</p>
+              <!-- Tags -->
+              <div class="flex flex-row gap-2 md:gap-4">
+                <p class="tag border-2 xl:border-4  border-primary-medium text-neutral-light bg-primary-dark">
+                  UI/UX
+                </p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Unity</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Photoshop</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Figma</p>
+              </div>
+              <!-- Description -->
+              <p class="text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">Lorem ipsum dolor
+                sit
+                amet, consectetur adipiscing
+                elit. Sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.</p>
+              <!-- Link -->
+              <a class="text-base lg:text-lg 2xl:text-2xl font-bold text-primary-medium hover:text-primary-dark dark:hover:text-primary-light"
+                href="./projects/ora_et_somnia.html">See Project</a>
+            </div>
+          </div>
         </div>
-        <div data-tags="uiux;sfx;unity;photoshop;procreate">
-          Rosemary & The Fey
+
+        <!-- Rosemary & The Fey -->
+        <div data-tags="uiux;sfx;unity;photoshop;procreate" class="w-full">
+          <div class="flex flex-col md:flex-row gap-4 md:gap-8 justify-start items-start">
+            <!-- Title in Mobile -->
+            <p class="md:hidden self-center font-serif text-primary-dark dark:text-primary-light text-base md:text-2xl">
+              Rosemary & The Fey</p>
+            <!-- Thumbnail -->
+            <div
+              class="w-32 md:w-64 lg:w-96 self-center md:self-start aspect-square rounded-3xl bg-primary-dark dark:bg-primary-light flex items-center justify-center">
+              <div
+                class="w-full aspect-square m-2 rounded-2xl bg-cover bg-center bg-[url(./images/thumbnails/R&TF.png)]">
+                <a href="./projects/rosemary_and_the_fey.html" class="w-full h-full flex items-center justify-center">
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-y-4">
+              <!-- Title in Desktop -->
+              <p class="hidden md:block font-serif text-primary-dark dark:text-primary-light text-base md:text-3xl">
+                Rosemary & The Fey</p>
+              <!-- Tags -->
+              <div class="flex flex-row gap-2 md:gap-4">
+                <p class="tag border-2 xl:border-4  border-primary-medium text-neutral-light bg-primary-dark">
+                  UI/UX
+                </p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Unity</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Photoshop</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Figma</p>
+              </div>
+              <!-- Description -->
+              <div class="flex flex-col gap-2 md:gap-4 ">
+                <p class=" text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">Lorem
+                  ipsum dolor
+                  sit
+                  amet, consectetur adipiscing
+                  elit. Sed do eiusmod tempor incididunt ut labore et
+                  dolore magna aliqua.</p>
+                <p class=" text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">Lorem
+                  ipsum dolor
+                  sit
+                  amet, consectetur adipiscing
+                  elit. Sed do eiusmod tempor incididunt ut labore et
+                  dolore magna aliqua.</p>
+              </div>
+              <!-- Link -->
+              <a class="text-base lg:text-lg 2xl:text-2xl font-bold text-primary-medium hover:text-primary-dark dark:hover:text-primary-light"
+                href="./projects/rosemary_and_the_fey.html">See Project</a>
+            </div>
+          </div>
         </div>
-        <div data-tags="game-design;uiux;unity;procreate">
-          Blood & Chains
+
+
+        <!-- Blood & Chains -->
+        <div data-tags="game-design;uiux;unity;procreate" class="w-full">
+          <div class="flex flex-col md:flex-row gap-4 md:gap-8 justify-start items-start">
+            <!-- Title in Mobile -->
+            <p class="md:hidden self-center font-serif text-primary-dark dark:text-primary-light text-base md:text-2xl">
+              Blood & Chains</p>
+            <!-- Thumbnail -->
+            <div
+              class="w-32 md:w-64 lg:w-96 self-center md:self-start aspect-square rounded-3xl bg-primary-dark dark:bg-primary-light flex items-center justify-center">
+              <div
+                class="w-full aspect-square m-2 rounded-2xl bg-cover bg-center bg-[url(./images/thumbnails/B&C.png)]">
+                <a href="./projects/blood_and_chains.html" class="w-full h-full flex items-center justify-center">
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-y-4">
+              <!-- Title in Desktop -->
+              <p class="hidden md:block font-serif text-primary-dark dark:text-primary-light text-base md:text-3xl">
+                Blood & Chains</p>
+              <!-- Tags -->
+              <div class="flex flex-row gap-2 md:gap-4">
+                <p class="tag border-2 xl:border-4  border-primary-medium text-neutral-light bg-primary-dark">
+                  Game Design
+                <p class="tag border-2 xl:border-4  border-primary-medium text-neutral-light bg-primary-dark">
+                  UI/UX
+                </p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Unity</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Procreate</p>
+              </div>
+              <!-- Description -->
+              <p class="text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">Lorem ipsum dolor
+                sit
+                amet, consectetur adipiscing
+                elit. Sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.</p>
+              <!-- Link -->
+              <a class="text-base lg:text-lg 2xl:text-2xl font-bold text-primary-medium hover:text-primary-dark dark:hover:text-primary-light"
+                href="./projects/blood_and_chains.html">See Project</a>
+            </div>
+          </div>
         </div>
-        <div data-tags="game-design;uiux;education">
-          Coding Maps
+
+        <!-- Coding Maps -->
+        <div data-tags="game-design;uiux;education" class="w-full">
+          <div class="flex flex-col md:flex-row gap-4 md:gap-8 justify-start items-start">
+            <!-- Title in Mobile -->
+            <p class="md:hidden self-center font-serif text-primary-dark dark:text-primary-light text-base md:text-2xl">
+              Coding Maps</p>
+            <!-- Thumbnail -->
+            <div
+              class="w-32 md:w-64 lg:w-96 self-center md:self-start aspect-square rounded-3xl bg-primary-dark dark:bg-primary-light flex items-center justify-center">
+              <div class="w-full aspect-square m-2 rounded-2xl bg-cover bg-center bg-[url(./images/thumbnails/CM.png)]">
+                <a href="./projects/coding_maps.html" class="w-full h-full flex items-center justify-center">
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-y-4">
+              <!-- Title in Desktop -->
+              <p class="hidden md:block font-serif text-primary-dark dark:text-primary-light text-base md:text-3xl">
+                Coding Maps</p>
+              <!-- Tags -->
+              <div class="flex flex-row gap-2 md:gap-4">
+                <p class="tag border-2 xl:border-4  border-primary-medium text-neutral-light bg-primary-dark">
+                  Game Design
+                </p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  UI/UX</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Education</p>
+              </div>
+              <!-- Description -->
+              <p class="text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">Lorem ipsum dolor
+                sit
+                amet, consectetur adipiscing
+                elit. Sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.</p>
+              <!-- Link -->
+              <a class="text-base lg:text-lg 2xl:text-2xl font-bold text-primary-medium hover:text-primary-dark dark:hover:text-primary-light"
+                href="./projects/coding_maps.html">See Project</a>
+            </div>
+          </div>
         </div>
-        <div data-tags="game-design;">
-          First Projects
+
+        <!-- My First Projects -->
+        <div data-tags="game-design" class="w-full">
+          <div class="flex flex-col md:flex-row gap-4 md:gap-8 justify-start items-start">
+            <!-- Title in Mobile -->
+            <p class="md:hidden self-center font-serif text-primary-dark dark:text-primary-light text-base md:text-2xl">
+              My First Projects</p>
+            <!-- Thumbnail -->
+            <div
+              class="w-32 md:w-64 lg:w-96 self-center md:self-start aspect-square rounded-3xl bg-primary-dark dark:bg-primary-light flex items-center justify-center">
+              <div
+                class="w-full aspect-square m-2 rounded-2xl bg-cover bg-center bg-[url(./images/thumbnails/FirstProjects.png)]">
+                <a href="./projects/first_works.html" class="w-full h-full flex items-center justify-center">
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-y-4">
+              <!-- Title in Desktop -->
+              <p class="hidden md:block font-serif text-primary-dark dark:text-primary-light text-base md:text-3xl">
+                My First Projects</p>
+              <!-- Tags -->
+              <div class="flex flex-row gap-2 md:gap-4">
+                <p class="tag border-2 xl:border-4  border-primary-medium text-neutral-light bg-primary-dark">
+                  Game Design
+                </p>
+              </div>
+              <!-- Description -->
+              <p class="text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">Lorem ipsum dolor
+                sit
+                amet, consectetur adipiscing
+                elit. Sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.</p>
+              <!-- Link -->
+              <a class="text-base lg:text-lg 2xl:text-2xl font-bold text-primary-medium hover:text-primary-dark dark:hover:text-primary-light"
+                href="./projects/first_works.html">See Project</a>
+            </div>
+          </div>
         </div>
+
+        <!-- Project Ogus-->
+        <div data-tags="uiux;photoshop;illustrator;figma" class="w-full">
+          <div class="flex flex-col md:flex-row gap-4 md:gap-8 justify-start items-start">
+            <!-- Title in Mobile -->
+            <p class="md:hidden self-center font-serif text-primary-dark dark:text-primary-light text-base md:text-2xl">
+              Project OGUS</p>
+            <!-- Thumbnail -->
+            <div
+              class="w-32 md:w-64 lg:w-96 self-center md:self-start aspect-square rounded-3xl bg-primary-dark dark:bg-primary-light flex items-center justify-center">
+              <div
+                class="w-full aspect-square m-2 rounded-2xl bg-cover bg-center bg-[url(./images/thumbnails/OGUS.png)]">
+                <a href="./projects/ogus.html" class="w-full h-full flex items-center justify-center">
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-y-4">
+              <!-- Title in Desktop -->
+              <p class="hidden md:block font-serif text-primary-dark dark:text-primary-light text-base md:text-3xl">
+                Project OGUS</p>
+              <!-- Tags -->
+              <div class="flex flex-row gap-2 md:gap-4">
+                <p class="tag border-2 xl:border-4  border-primary-medium text-neutral-light bg-primary-dark">
+                  UI/UX
+                </p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Photoshop</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Illustrator</p>
+                <p class="tag border-2 xl:border-4 border-primary-medium text-neutral-light bg-primary-dark">
+                  Figma</p>
+              </div>
+              <!-- Description -->
+              <p class="text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">Lorem ipsum dolor
+                sit
+                amet, consectetur adipiscing
+                elit. Sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.</p>
+              <!-- Link -->
+              <a class="text-base lg:text-lg 2xl:text-2xl font-bold text-primary-medium hover:text-primary-dark dark:hover:text-primary-light"
+                href="./projects/ogus.html">See Project</a>
+            </div>
+          </div>
+        </div>
+
     </section>
   </main>
 

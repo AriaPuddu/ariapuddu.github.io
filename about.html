@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -7,10 +7,24 @@
   <title>Aria Pusceddu - About</title>
   <link rel="icon" type="image/ico" href="./src/images/favicon.ico" />
   <link href="./src/output.css" rel="stylesheet" />
+  <script>
+    const htmlElement = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && prefersDark));
+    htmlElement.setAttribute("data-theme", saved === 'dark' || (!saved && prefersDark) ? "dark" : "light");
+    function toggleTheme() {
+      const htmlElement = document.documentElement;
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      htmlElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    }
+  </script>
 </head>
 
 <body>
-  <header class="flex flex-col justify-start items-center w-full bg-neutral-dark dark:bg-neutral-dark">
+  <header
+    class="sticky z-50 top-0 flex flex-col justify-start items-center w-full bg-neutral-dark dark:bg-neutral-dark">
     <div class="header">
       <!-- Desktop Navigation -->
       <div class="hidden md:flex flex-row justify-start gap-1.5 md:gap-4">
@@ -18,13 +32,56 @@
         <a class="hover:text-primary-medium" href="./about.html">About</a>
       </div>
 
+      <!-- Light/Dark Mode Mobile-->
+      <div
+        class="flex md:hidden cursor-pointer nav-icon text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
+        onclick="toggleTheme()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="icon icon-tabler icons-tabler-outline icon-tabler-sun-moon">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" />
+          <path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" />
+          <path d="M3 12h1" />
+          <path d="M12 3v1" />
+          <path d="M5.6 5.6l.7 .7" />
+          <path d="M3 21l18 -18" />
+        </svg>
+      </div>
+
       <!-- Logo -->
       <a href="./index.html"
         class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-9 h-9 md:w-14 md:h-14 bg-contain bg-[url(./images/logo.png)]">
       </a>
 
-      <!-- Contacts -->
+      <!-- Contacts & Theme -->
       <div class="flex flex-row justify-start items-center gap-4 h-16">
+        <!-- Light/Dark Mode Desktop -->
+        <div
+          class="hidden md:flex cursor-pointer nav-icon text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
+          onclick="toggleTheme()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-sun-moon">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" />
+            <path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" />
+            <path d="M3 12h1" />
+            <path d="M12 3v1" />
+            <path d="M5.6 5.6l.7 .7" />
+            <path d="M3 21l18 -18" />
+          </svg>
+        </div>
+
+        <div class="hidden md:flex nav-icon border-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-point">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+          </svg>
+        </div>
+
         <!-- Mail -->
         <a class="nav-icon hidden md:flex text-primary-light hover:text-primary-medium border-primary-light hover:border-primary-medium"
           href="mailto:aria.pusceddu@outlook.com">
@@ -84,18 +141,18 @@
   </header>
 
   <!-- Background transparent layer -->
-  <div class="absolute w-full h-full bg-primary-light/50 -z-10"></div>
+  <div class="absolute w-full h-full bg-primary-light/50 dark:bg-primary-dark/50 -z-10"></div>
 
   <main
-    class="flex flex-col justify-start gap-8 py-8 items-center min-h-screen bg-linear-to-b from-neutral-light to-primary-light from-50%">
+    class="flex flex-col justify-start gap-8 py-8 items-center min-h-screen bg-linear-to-b  from-neutral-light to-primary-light dark:from-neutral-dark dark:to-primary-dark from-50%">
     <!-- Name & Title-->
     <section class="flex flex-col items-center justify-center w-2/3">
-      <h1 class="text-2xl md:text-5xl text-primary-dark font-serif">Aria Pusceddu</h1>
+      <h1 class="text-2xl md:text-5xl text-primary-dark dark:text-primary-light font-serif">Aria Pusceddu</h1>
       <p class="text-lg md:text-2xl font-bold text-primary-medium">Game & UI/UX Designer</p>
     </section>
     <!-- About -->
-    <section class="flex flex-col items-center justify-center w-2/3 gap-y-8">
-      <p class="text-lg md:text-3xl font-bold text-primary-dark">ABOUT</p>
+    <section class="flex flex-col items-center justify-center w-2/3 gap-y-8 max-w-7xl">
+      <p class="text-lg md:text-3xl font-bold text-primary-dark dark:text-primary-light">ABOUT</p>
       <div class="flex flex-col items-center lg:justify-start w-full gap-8">
         <!--Profile Picture -->
         <div class="w-xs lg:w-sm aspect-square rounded-3xl bg-primary-dark flex items-center justify-center">
@@ -103,18 +160,11 @@
           </div>
         </div>
         <!-- About -->
-        <div class="flex flex-col gap-4 text-base lg:text-lg 2xl:text-2xl text-neutral-dark">
+        <div class="flex flex-col gap-4 text-base lg:text-lg 2xl:text-2xl text-neutral-dark dark:text-neutral-light">
           <p>Hello!</p>
           <p>I am Aria and I am an Italian Game Designer based in Brussels.<br>
             Passionate about games since childhood, I started creating my own as far back as I can remember.
             At first it was cards and tabletop games, and eventually I moved on to videogames.</p>
-          <p>//what I played growing up</p>
-          <p>Software Engineer by trade, I graduated in Computer Science at the University of Studies of Genoa,
-            Italy.<br>
-          <p>//part about worlbuilding, storytelling and RPGs</p>
-          <p>//moving to beglium, work, and career change
-          </p>
-          </p>
         </div>
       </div>
     </section>
